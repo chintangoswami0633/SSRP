@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: ssrp-postgres
+    environment:
+      POSTGRES_DB: trade_db
+      POSTGRES_USER: ssrp
+      POSTGRES_PASSWORD: ssrpadmin
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
